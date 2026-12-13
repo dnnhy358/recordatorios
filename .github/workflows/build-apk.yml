@@ -1,0 +1,78 @@
+name: Compilar APK
+
+# Se ejecuta al subir cambios a main/master, al crear una etiqueta v*,
+# o manualmente desde la pestaña "Actions" (Run workflow).
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    name: Compilar APK de release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '17'
+
+      - name: Configurar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # Guardamos los archivos personalizados (Manifest, gradle, Kotlin,
+      # recursos del widget y todo lib/) porque `flutter create` los
+      # regeneraria con las versiones por defecto.
+      - name: Conservar archivos personalizados
+        run: |
+          mkdir -p /tmp/keep
+          cp -a android lib pubspec.yaml analysis_options.yaml /tmp/keep/
+
+      # Genera lo que es binario y no viaja en el repo:
+      # gradlew, gradle-wrapper.jar e iconos mipmap-*.
+      - name: Generar el scaffolding que falta
+        run: |
+          flutter create --platforms=android --org com.example --project-name recordatorios .
+          rm -rf test
+
+      - name: Restaurar los archivos personalizados
+        run: |
+          cp -a /tmp/keep/android/. android/
+          cp -a /tmp/keep/lib/. lib/
+          cp -a /tmp/keep/pubspec.yaml .
+          cp -a /tmp/keep/analysis_options.yaml .
+
+      - name: Instalar dependencias
+        run: flutter pub get
+
+      # Informativo: no bloquea la compilacion por avisos de lint.
+      - name: Analizar el codigo
+        run: flutter analyze || true
+
+      - name: Compilar el APK
+        run: flutter build apk --release
+
+      - name: Subir el APK como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: recordatorios-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 90
+
+      # Si subes una etiqueta tipo v1.0.0, adjunta el APK a un Release.
+      - name: Publicar el APK en Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/app/outputs/flutter-apk/app-release.apk

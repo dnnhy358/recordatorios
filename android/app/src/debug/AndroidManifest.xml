@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Flutter necesita INTERNET en modo debug para la conexion del tooling. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+</manifest>
