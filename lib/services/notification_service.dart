@@ -38,7 +38,7 @@ class NotificationService {
     'Resumen diario',
     channelDescription: 'Resumen diario de recordatorios',
     importance: Importance.defaultImportance,
-    priority: Priority.normal,
+    priority: Priority.defaultPriority,
   );
 
   Future<void> init({
@@ -50,7 +50,7 @@ class NotificationService {
 
     tzdata.initializeTimeZones();
     final localName = await FlutterTimezone.getLocalTimezone();
-    tz.setLocalLocation(tz.getLocation(localName.identifier));
+    tz.setLocalLocation(tz.getLocation(localName));
 
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
     const iosInit = DarwinInitializationSettings(
@@ -160,6 +160,8 @@ class NotificationService {
           tz.TZDateTime.from(fireAt, tz.local),
           _detailsFor(list),
           androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+          uiLocalNotificationDateInterpretation:
+              UILocalNotificationDateInterpretation.absoluteTime,
           payload: jsonEncode({'id': reminder.id, 'action': 'open'}),
         );
       }
@@ -272,6 +274,8 @@ class NotificationService {
       tz.TZDateTime.from(DateTime.now().add(Duration(minutes: minutes)), tz.local),
       _detailsFor(list),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
       payload: jsonEncode({'id': reminder.id, 'action': 'open'}),
     );
   }
@@ -296,6 +300,8 @@ class NotificationService {
       tz.TZDateTime.from(next, tz.local),
       NotificationDetails(android: _summaryDefaults),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
       matchDateTimeComponents: DateTimeComponents.time,
       payload: jsonEncode({'action': 'summary'}),
     );

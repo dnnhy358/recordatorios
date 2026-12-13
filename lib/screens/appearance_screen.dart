@@ -25,7 +25,7 @@ class AppearanceScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 32),
         children: [
-          _section(context.tr('theme')),
+          _section(context, context.tr('theme')),
           Card(
             child: Column(
               children: [
@@ -50,7 +50,7 @@ class AppearanceScreen extends StatelessWidget {
               ],
             ),
           ),
-          _section(context.tr('accent_color')),
+          _section(context, context.tr('accent_color')),
           Card(
             child: Column(
               children: [
@@ -99,7 +99,7 @@ class AppearanceScreen extends StatelessWidget {
               ],
             ),
           ),
-          _section(context.tr('background')),
+          _section(context, context.tr('background')),
           Card(
             child: Column(
               children: [
@@ -162,7 +162,7 @@ class AppearanceScreen extends StatelessWidget {
               ],
             ),
           ),
-          _section(context.tr('typography')),
+          _section(context, context.tr('typography')),
           Card(
             child: Column(
               children: [
@@ -195,7 +195,7 @@ class AppearanceScreen extends StatelessWidget {
               ],
             ),
           ),
-          _section(context.tr('corner_radius')),
+          _section(context, context.tr('corner_radius')),
           Card(
             child: ListTile(
               leading: const Icon(Icons.rounded_corner_rounded),
@@ -209,7 +209,7 @@ class AppearanceScreen extends StatelessWidget {
               ),
             ),
           ),
-          _section(context.tr('density')),
+          _section(context, context.tr('density')),
           Card(
             child: SegmentedButton<Density>(
               segments: [
@@ -224,7 +224,7 @@ class AppearanceScreen extends StatelessWidget {
               onSelectionChanged: (v) => sp.setDensity(v.first),
             ),
           ),
-          _section(context.tr('card_style')),
+          _section(context, context.tr('card_style')),
           Card(
             child: SegmentedButton<CardStyle>(
               segments: [
@@ -246,7 +246,7 @@ class AppearanceScreen extends StatelessWidget {
     );
   }
 
-  Widget _section(String title) => Padding(
+  Widget _section(BuildContext context, String title) => Padding(
         padding: const EdgeInsets.fromLTRB(12, 16, 12, 6),
         child: Text(title.toUpperCase(),
             style: TextStyle(

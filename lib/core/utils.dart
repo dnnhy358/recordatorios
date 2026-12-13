@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../data/models/enums.dart';
 import '../data/models/reminder.dart';
+import '../data/models/repeat_rule.dart';
 
 /// Utilidades de formato y estilos visuales compartidos.
 class Utils {

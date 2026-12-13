@@ -645,7 +645,7 @@ class _RepeatSheetState extends State<_RepeatSheet> {
   late RepeatType _type = widget.initial.type;
   late int _interval = widget.initial.interval;
   late List<int> _weekdays = List.of(widget.initial.weekdays);
-  DateTime? _endDate = widget.initial.endDate;
+  late DateTime? _endDate = widget.initial.endDate;
 
   @override
   Widget build(BuildContext context) {

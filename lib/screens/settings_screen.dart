@@ -30,7 +30,7 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 32),
         children: [
-          _group(en ? 'Account' : 'Cuenta', [
+          _group(context, en ? 'Account' : 'Cuenta', [
             ListTile(
               leading: const Icon(Icons.person_rounded),
               title: Text(auth.isLoggedIn
@@ -43,7 +43,7 @@ class SettingsScreen extends StatelessWidget {
               )),
             ),
           ]),
-          _group(context.tr('appearance'), [
+          _group(context, context.tr('appearance'), [
             ListTile(
               leading: const Icon(Icons.palette_rounded),
               title: Text(context.tr('appearance')),
@@ -82,7 +82,7 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
           ]),
-          _group(context.tr('notifications'), [
+          _group(context, context.tr('notifications'), [
             ListTile(
               leading: const Icon(Icons.notifications_rounded),
               title: Text(context.tr('notifications')),
@@ -92,7 +92,7 @@ class SettingsScreen extends StatelessWidget {
               )),
             ),
           ]),
-          _group(context.tr('security'), [
+          _group(context, context.tr('security'), [
             ListTile(
               leading: const Icon(Icons.lock_rounded),
               title: Text(context.tr('app_lock')),
@@ -102,7 +102,7 @@ class SettingsScreen extends StatelessWidget {
               )),
             ),
           ]),
-          _group(en ? 'Organization' : 'Organizacion', [
+          _group(context, en ? 'Organization' : 'Organizacion', [
             SwitchListTile(
               secondary: const Icon(Icons.auto_awesome_rounded),
               title: Text(context.tr('nlp')),
@@ -119,7 +119,7 @@ class SettingsScreen extends StatelessWidget {
               onChanged: (v) => sp.update(s.copyWith(weekStartMonday: v)),
             ),
           ]),
-          _group(context.tr('backup'), [
+          _group(context, context.tr('backup'), [
             ListTile(
               leading: const Icon(Icons.backup_rounded),
               title: Text(context.tr('backup')),
@@ -129,7 +129,7 @@ class SettingsScreen extends StatelessWidget {
               )),
             ),
           ]),
-          _group(en ? 'More' : 'Mas', [
+          _group(context, en ? 'More' : 'Mas', [
             ListTile(
               leading: const Icon(Icons.auto_stories_rounded),
               title: Text(en ? 'Welcome wizard' : 'Asistente de bienvenida'),
@@ -159,7 +159,7 @@ class SettingsScreen extends StatelessWidget {
     }
   }
 
-  Widget _group(String title, List<Widget> children) => Padding(
+  Widget _group(BuildContext context, String title, List<Widget> children) => Padding(
         padding: const EdgeInsets.only(bottom: 18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -90,7 +90,7 @@ class NlpService {
           final base = date ?? DateTime(now.year, now.month, now.day);
           date = DateTime(base.year, base.month, base.day, hour, minute);
           hasTime = true;
-          text = _remove(text, RegExp.escape(candidate.trim()));
+          text = _remove(text, RegExp(RegExp.escape(candidate.trim())));
         }
       }
     }
