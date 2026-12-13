@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../core/localization/app_localizations.dart';
 import '../data/models/folder.dart';
 import '../data/models/task_list.dart';
 import '../providers/reminder_provider.dart';
@@ -86,8 +87,8 @@ class _ListEditScreenState extends State<ListEditScreen> {
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text(_isNew
-            ? (_editingFolder ? 'Nueva carpeta' : 'Nueva lista')
-            : 'Editar'),
+            ? (_editingFolder ? context.tr('new_folder') : context.tr('new_list'))
+            : context.tr('edit')),
         actions: [
           if (!_isNew)
             IconButton(
@@ -115,13 +116,14 @@ class _ListEditScreenState extends State<ListEditScreen> {
           const SizedBox(height: 16),
           TextField(
             controller: _nameCtrl,
-            decoration: const InputDecoration(
-              labelText: 'Nombre',
-              prefixIcon: Icon(Icons.edit_rounded),
+            decoration: InputDecoration(
+              labelText: context.tr('list_name'),
+              prefixIcon: const Icon(Icons.edit_rounded),
             ),
           ),
           const SizedBox(height: 20),
-          const Text('Color', style: TextStyle(fontWeight: FontWeight.w700)),
+          Text(context.tr('color'),
+              style: const TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 10,
@@ -145,7 +147,8 @@ class _ListEditScreenState extends State<ListEditScreen> {
             ],
           ),
           const SizedBox(height: 20),
-          const Text('Icono', style: TextStyle(fontWeight: FontWeight.w700)),
+          Text(context.tr('icon'),
+              style: const TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 10,
@@ -175,12 +178,14 @@ class _ListEditScreenState extends State<ListEditScreen> {
           ),
           if (!_editingFolder) ...[
             const SizedBox(height: 20),
-            const Text('Carpeta', style: TextStyle(fontWeight: FontWeight.w700)),
+            Text(context.tr('folder'),
+                style: const TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             DropdownButtonFormField<int?>(
               value: _folderId,
               items: [
-                const DropdownMenuItem(value: null, child: Text('Sin carpeta')),
+                DropdownMenuItem(
+                    value: null, child: Text(context.tr('no_folder'))),
                 for (final f in provider.folders)
                   DropdownMenuItem(value: f.id, child: Text(f.name)),
               ],
@@ -188,12 +193,12 @@ class _ListEditScreenState extends State<ListEditScreen> {
             ),
             const SizedBox(height: 12),
             SwitchListTile(
-              title: const Text('Sonido en notificaciones'),
+              title: Text(context.tr('sound_notifications')),
               value: _sound,
               onChanged: (v) => setState(() => _sound = v),
             ),
             SwitchListTile(
-              title: const Text('Vibracion en notificaciones'),
+              title: Text(context.tr('vibration_notifications')),
               value: _vibration,
               onChanged: (v) => setState(() => _vibration = v),
             ),

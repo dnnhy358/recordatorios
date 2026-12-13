@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 
+import '../core/localization/app_localizations.dart';
 import '../core/utils.dart';
+import '../data/models/enums.dart';
 import '../data/models/reminder.dart';
 import '../providers/reminder_provider.dart';
 import '../providers/settings_provider.dart';
@@ -26,6 +28,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   Widget build(BuildContext context) {
     final provider = context.watch<ReminderProvider>();
     final settings = context.watch<SettingsProvider>().settings;
+    final en = settings.language == AppLanguage.en;
     final dayReminders = provider.forDay(_selected);
 
     return Column(
@@ -60,7 +63,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           child: Row(
             children: [
               Text(
-                Utils.dueLabel(_selected, hasTime: false),
+                Utils.dueLabel(_selected, hasTime: false, en: en),
                 style: Theme.of(context)
                     .textTheme
                     .titleMedium
@@ -74,7 +77,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ),
         Expanded(
           child: dayReminders.isEmpty
-              ? const EmptyState(icon: Icons.event_available_rounded, title: 'Sin recordatorios')
+              ? EmptyState(
+                  icon: Icons.event_available_rounded,
+                  title: context.tr('no_reminders'))
               : ListView.builder(
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 100),
                   itemCount: dayReminders.length,

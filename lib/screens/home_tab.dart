@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../core/localization/app_localizations.dart';
@@ -43,7 +44,7 @@ class HomeTab extends StatelessWidget {
                 crossAxisCount: 2,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                childAspectRatio: 1.55,
+                childAspectRatio: 1.35,
               ),
               delegate: SliverChildBuilderDelegate(
                 (context, i) {
@@ -84,13 +85,13 @@ class HomeTab extends StatelessWidget {
             ),
           ),
           if (today.isEmpty)
-            const SliverToBoxAdapter(
+            SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.only(top: 40),
+                padding: const EdgeInsets.only(top: 40),
                 child: EmptyState(
                   icon: Icons.cruelty_free_rounded,
-                  title: 'Sin recordatorios para hoy',
-                  subtitle: 'Desliza o pulsa + para crear uno.',
+                  title: context.tr('no_reminders_today'),
+                  subtitle: context.tr('swipe_or_tap_add'),
                 ),
               ),
             )
@@ -152,8 +153,12 @@ class HomeTab extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            DateTime.now().toString().substring(0, 10),
-            style: Theme.of(context).textTheme.bodySmall,
+            DateFormat.yMMMMEEEEd(en ? 'en' : 'es')
+                .format(DateTime.now()),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).hintColor,
+                  fontWeight: FontWeight.w500,
+                ),
           ),
         ],
       ),

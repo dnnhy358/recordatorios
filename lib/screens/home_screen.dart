@@ -267,8 +267,12 @@ class _ReminderSearchDelegate extends SearchDelegate<Reminder?> {
     }
     final results = provider.searchAndFilter();
     if (results.isEmpty) {
-      return const Center(child: Padding(
-        padding: EdgeInsets.all(24), child: Text('Sin resultados')));
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(context.tr('no_results')),
+        ),
+      );
     }
     return ListView.builder(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

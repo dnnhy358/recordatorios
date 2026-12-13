@@ -88,6 +88,15 @@ class AppLocalizations {
     'overdue': 'Atrasados', 'completion_rate': 'Tasa de finalizacion',
     'streak': 'Racha de dias', 'by_priority': 'Por prioridad',
     'last_7_days': 'Ultimos 7 dias',
+    // Listas / carpetas
+    'my_lists': 'Mis listas', 'new_list': 'Nueva lista',
+    'new_folder': 'Nueva carpeta', 'list_name': 'Nombre', 'color': 'Color',
+    'icon': 'Icono', 'folder': 'Carpeta', 'no_folder': 'Sin carpeta',
+    'no_results': 'Sin resultados',
+    'sound_notifications': 'Sonido en notificaciones',
+    'vibration_notifications': 'Vibracion en notificaciones',
+    'no_reminders_today': 'Sin recordatorios para hoy',
+    'swipe_or_tap_add': 'Desliza o pulsa + para crear uno.',
   };
 
   static const Map<String, String> _en = {
@@ -152,6 +161,15 @@ class AppLocalizations {
     'overdue': 'Overdue', 'completion_rate': 'Completion rate',
     'streak': 'Day streak', 'by_priority': 'By priority',
     'last_7_days': 'Last 7 days',
+    // Lists / folders
+    'my_lists': 'My Lists', 'new_list': 'New list',
+    'new_folder': 'New folder', 'list_name': 'Name', 'color': 'Color',
+    'icon': 'Icon', 'folder': 'Folder', 'no_folder': 'No folder',
+    'no_results': 'No results',
+    'sound_notifications': 'Sound in notifications',
+    'vibration_notifications': 'Vibration in notifications',
+    'no_reminders_today': 'No reminders for today',
+    'swipe_or_tap_add': 'Swipe or tap + to create one.',
   };
 }
 
