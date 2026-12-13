@@ -67,8 +67,10 @@ jobs:
       - name: Analizar el codigo
         run: flutter analyze || true
 
+      # La app construye IconData en tiempo de ejecucion (icono por lista),
+      # por lo que hay que desactivar el tree-shaking de iconos.
       - name: Compilar el APK
-        run: flutter build apk --release
+        run: flutter build apk --release --no-tree-shake-icons
 
       - name: Subir el APK como artefacto descargable
         uses: actions/upload-artifact@v4
