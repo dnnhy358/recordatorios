@@ -25,10 +25,13 @@ jobs:
           distribution: zulu
           java-version: '17'
 
-      - name: Configurar Flutter
+      # Version fijada: el proyecto usa APIs de Flutter 3.29 y archivos
+      # Gradle en Groovy (AGP 8.3.2 / Kotlin 1.9.24).
+      - name: Configurar Flutter 3.29.3
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.29.3'
           cache: true
 
       # Guardamos los archivos personalizados (Manifest, gradle, Kotlin,
@@ -48,6 +51,10 @@ jobs:
 
       - name: Restaurar los archivos personalizados
         run: |
+          # Elimina la Gradle Kotlin DSL generada para que no haga sombra
+          # a nuestros archivos Groovy (.gradle).
+          rm -f android/settings.gradle.kts android/build.gradle.kts \
+                android/app/build.gradle.kts
           cp -a /tmp/keep/android/. android/
           cp -a /tmp/keep/lib/. lib/
           cp -a /tmp/keep/pubspec.yaml .
