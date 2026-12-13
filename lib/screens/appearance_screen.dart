@@ -241,6 +241,85 @@ class AppearanceScreen extends StatelessWidget {
               onSelectionChanged: (v) => sp.setCardStyle(v.first),
             ),
           ),
+          _section(context, context.tr('navigation')),
+          Card(
+            child: Column(
+              children: [
+                RadioListTile<NavBarStyle>(
+                  value: NavBarStyle.pill,
+                  groupValue: s.navBarStyle,
+                  title: Text(context.tr('nav_pill')),
+                  subtitle: Text(en
+                      ? 'Floating liquid-glass pill'
+                      : 'Pildora de cristal flotante'),
+                  onChanged: (v) => sp.setNavBarStyle(v!),
+                ),
+                RadioListTile<NavBarStyle>(
+                  value: NavBarStyle.classic,
+                  groupValue: s.navBarStyle,
+                  title: Text(context.tr('nav_classic')),
+                  subtitle: Text(en ? 'Bottom bar' : 'Barra inferior'),
+                  onChanged: (v) => sp.setNavBarStyle(v!),
+                ),
+              ],
+            ),
+          ),
+          _section(context, context.tr('surfaces')),
+          Card(
+            child: Column(
+              children: [
+                RadioListTile<SurfaceStyle>(
+                  value: SurfaceStyle.frosted,
+                  groupValue: s.surfaceStyle,
+                  title: Text(context.tr('surface_frosted')),
+                  subtitle: Text(en
+                      ? 'Translucent glass + luminous border'
+                      : 'Cristal translucido + borde luminoso'),
+                  onChanged: (v) => sp.setSurfaceStyle(v!),
+                ),
+                RadioListTile<SurfaceStyle>(
+                  value: SurfaceStyle.blur,
+                  groupValue: s.surfaceStyle,
+                  title: Text(context.tr('surface_blur')),
+                  subtitle: Text(en
+                      ? 'Clean translucent surfaces'
+                      : 'Superficies translucidas limpias'),
+                  onChanged: (v) => sp.setSurfaceStyle(v!),
+                ),
+                RadioListTile<SurfaceStyle>(
+                  value: SurfaceStyle.solid,
+                  groupValue: s.surfaceStyle,
+                  title: Text(context.tr('surface_solid')),
+                  subtitle: Text(en
+                      ? 'Opaque surfaces without blur'
+                      : 'Superficies opacas sin desenfoque'),
+                  onChanged: (v) => sp.setSurfaceStyle(v!),
+                ),
+                if (s.surfaceStyle != SurfaceStyle.solid)
+                  ListTile(
+                    leading: const Icon(Icons.blur_on_rounded),
+                    title: Text(context.tr('surface_intensity')),
+                    subtitle: Slider(
+                      value: s.surfaceBlur,
+                      min: 0,
+                      max: 40,
+                      divisions: 40,
+                      label: '${s.surfaceBlur.round()} px',
+                      onChanged: sp.setSurfaceBlur,
+                    ),
+                  ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.auto_awesome_rounded),
+                  title: Text(context.tr('ambient_glow')),
+                  subtitle: Text(en
+                      ? 'Soft pink & purple lights behind surfaces'
+                      : 'Luces rosa y violeta tras las superficies'),
+                  value: s.ambientGlow,
+                  onChanged: sp.setAmbientGlow,
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

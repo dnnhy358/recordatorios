@@ -10,6 +10,7 @@ import '../providers/reminder_provider.dart';
 import '../providers/settings_provider.dart';
 import '../services/backup_service.dart';
 import '../services/notification_service.dart';
+import '../widgets/glass_time_picker.dart';
 import 'appearance_screen.dart';
 import 'onboarding_screen.dart';
 
@@ -344,8 +345,8 @@ class _NotificationsSettingsScreenState
                   trailing: Text(
                       '${s.dailySummaryHour.toString().padLeft(2, '0')}:${s.dailySummaryMinute.toString().padLeft(2, '0')}'),
                   onTap: () async {
-                    final picked = await showTimePicker(
-                      context: context,
+                    final picked = await showGlassTimePicker(
+                      context,
                       initialTime: TimeOfDay(
                           hour: s.dailySummaryHour, minute: s.dailySummaryMinute),
                     );

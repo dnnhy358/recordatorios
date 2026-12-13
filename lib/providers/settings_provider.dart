@@ -78,6 +78,14 @@ class SettingsProvider extends ChangeNotifier {
       update(_settings.copyWith(density: d));
   Future<void> setCardStyle(CardStyle c) =>
       update(_settings.copyWith(cardStyle: c));
+  Future<void> setNavBarStyle(NavBarStyle s) =>
+      update(_settings.copyWith(navBarStyle: s));
+  Future<void> setSurfaceStyle(SurfaceStyle s) =>
+      update(_settings.copyWith(surfaceStyle: s));
+  Future<void> setSurfaceBlur(double b) =>
+      update(_settings.copyWith(surfaceBlur: b));
+  Future<void> setAmbientGlow(bool v) =>
+      update(_settings.copyWith(ambientGlow: v));
   Future<void> setBackground(BackgroundType t) =>
       update(_settings.copyWith(backgroundType: t));
   Future<void> setLock({required bool enabled, required LockType type}) =>

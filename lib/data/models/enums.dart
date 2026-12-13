@@ -45,6 +45,24 @@ enum CardStyle { elevated, outlined, flat }
 /// Tipo de fondo del tema.
 enum BackgroundType { color, gradient, image }
 
+/// Estilo de la barra de navegacion inferior.
+enum NavBarStyle { pill, classic }
+
+extension NavBarStyleX on NavBarStyle {
+  int get value => index;
+  static NavBarStyle fromValue(int? v) =>
+      NavBarStyle.values[(v ?? 0).clamp(0, NavBarStyle.values.length - 1)];
+}
+
+/// Estilo de las superficies (tarjetas, barras, hojas y dialogos).
+enum SurfaceStyle { frosted, blur, solid }
+
+extension SurfaceStyleX on SurfaceStyle {
+  int get value => index;
+  static SurfaceStyle fromValue(int? v) =>
+      SurfaceStyle.values[(v ?? 0).clamp(0, SurfaceStyle.values.length - 1)];
+}
+
 /// Tipo de adjunto.
 enum AttachmentType { image, link }
 

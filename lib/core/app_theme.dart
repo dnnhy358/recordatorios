@@ -28,6 +28,7 @@ class AppTheme {
     ColorScheme? dynamic,
   }) {
     final accent = accentOf(settings, dynamic: dynamic);
+    final isDark = brightness == Brightness.dark;
     final scheme = ColorScheme.fromSeed(
       seedColor: accent,
       brightness: brightness,
@@ -70,6 +71,22 @@ class AppTheme {
           clipBehavior: Clip.antiAlias,
         );
         break;
+    }
+
+    // Superficies tipo cristal: tarjetas translucidas con borde luminoso.
+    if (settings.surfaceStyle != SurfaceStyle.solid) {
+      final frosted = settings.surfaceStyle == SurfaceStyle.frosted;
+      cardTheme = cardTheme.copyWith(
+        color: scheme.surface.withValues(alpha: frosted ? 0.55 : 0.72),
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(
+            color: Colors.white.withValues(alpha: isDark ? 0.14 : 0.5),
+            width: 0.8,
+          ),
+        ),
+      );
     }
 
     return base.copyWith(
@@ -134,7 +151,21 @@ class AppTheme {
         foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: radius),
       ),
-      extensions: [AppVisuals(cornerRadius: settings.cornerRadius, accent: accent)],
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+        },
+      ),
+      extensions: [
+        AppVisuals(
+          cornerRadius: settings.cornerRadius,
+          accent: accent,
+          surfaceStyle: settings.surfaceStyle,
+          blur: settings.surfaceBlur,
+        ),
+      ],
     );
   }
 }
@@ -143,14 +174,28 @@ class AppTheme {
 class AppVisuals extends ThemeExtension<AppVisuals> {
   final double cornerRadius;
   final Color accent;
+  final SurfaceStyle surfaceStyle;
+  final double blur;
 
-  const AppVisuals({required this.cornerRadius, required this.accent});
+  const AppVisuals({
+    required this.cornerRadius,
+    required this.accent,
+    this.surfaceStyle = SurfaceStyle.frosted,
+    this.blur = 18,
+  });
 
   @override
-  AppVisuals copyWith({double? cornerRadius, Color? accent}) =>
+  AppVisuals copyWith({
+    double? cornerRadius,
+    Color? accent,
+    SurfaceStyle? surfaceStyle,
+    double? blur,
+  }) =>
       AppVisuals(
         cornerRadius: cornerRadius ?? this.cornerRadius,
         accent: accent ?? this.accent,
+        surfaceStyle: surfaceStyle ?? this.surfaceStyle,
+        blur: blur ?? this.blur,
       );
 
   @override
@@ -159,6 +204,8 @@ class AppVisuals extends ThemeExtension<AppVisuals> {
     return AppVisuals(
       cornerRadius: cornerRadius + (other.cornerRadius - cornerRadius) * t,
       accent: Color.lerp(accent, other.accent, t) ?? accent,
+      surfaceStyle: t < 0.5 ? surfaceStyle : other.surfaceStyle,
+      blur: blur + (other.blur - blur) * t,
     );
   }
 }

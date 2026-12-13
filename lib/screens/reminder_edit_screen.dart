@@ -15,6 +15,8 @@ import '../data/models/tag.dart';
 import '../providers/reminder_provider.dart';
 import '../providers/settings_provider.dart';
 import '../services/location_service.dart';
+import '../widgets/glass_date_picker.dart';
+import '../widgets/glass_time_picker.dart';
 
 /// Pantalla de creacion/edicion de un recordatorio con todos sus campos.
 class ReminderEditScreen extends StatefulWidget {
@@ -161,8 +163,8 @@ class _ReminderEditScreenState extends State<ReminderEditScreen> {
             : null,
         onTap: () async {
           final now = DateTime.now();
-          final picked = await showDatePicker(
-            context: context,
+          final picked = await showGlassDatePicker(
+            context,
             initialDate: _r.dueDate ?? now,
             firstDate: DateTime(now.year - 1),
             lastDate: DateTime(now.year + 5),
@@ -195,8 +197,8 @@ class _ReminderEditScreenState extends State<ReminderEditScreen> {
         onTap: !_hasDue
             ? null
             : () async {
-                final picked = await showTimePicker(
-                  context: context,
+                final picked = await showGlassTimePicker(
+                  context,
                   initialTime: TimeOfDay.fromDateTime(_r.dueDate ?? DateTime.now()),
                 );
                 if (picked != null) {
@@ -719,8 +721,8 @@ class _RepeatSheetState extends State<_RepeatSheet> {
                       onPressed: () => setState(() => _endDate = null),
                     ),
               onTap: () async {
-                final picked = await showDatePicker(
-                  context: context,
+                final picked = await showGlassDatePicker(
+                  context,
                   initialDate: _endDate ?? DateTime.now().add(const Duration(days: 30)),
                   firstDate: DateTime.now(),
                   lastDate: DateTime(2100),

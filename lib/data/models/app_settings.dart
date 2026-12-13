@@ -20,6 +20,18 @@ class AppSettings {
   Density density;
   CardStyle cardStyle;
 
+  /// Estilo de la barra de navegacion (pildora flotante o clasica).
+  NavBarStyle navBarStyle;
+
+  /// Estilo de las superficies (frosted glass, desenfoque o solido).
+  SurfaceStyle surfaceStyle;
+
+  /// Intensidad del desenfoque de las superficies (px).
+  double surfaceBlur;
+
+  /// Luces de fondo (resplandor rosa/violeta tras las superficies).
+  bool ambientGlow;
+
   /// Orden de las secciones de inicio (claves de HomeSection).
   List<String> homeSectionOrder;
 
@@ -68,6 +80,10 @@ class AppSettings {
     this.cornerRadius = 18,
     this.density = Density.comfortable,
     this.cardStyle = CardStyle.elevated,
+    this.navBarStyle = NavBarStyle.pill,
+    this.surfaceStyle = SurfaceStyle.frosted,
+    this.surfaceBlur = 18,
+    this.ambientGlow = true,
     List<String>? homeSectionOrder,
     Map<String, bool>? homeSectionVisibility,
     this.widgetStyle = 'system',
@@ -105,6 +121,10 @@ class AppSettings {
         'cornerRadius': cornerRadius,
         'density': density.index,
         'cardStyle': cardStyle.index,
+        'navBarStyle': navBarStyle.index,
+        'surfaceStyle': surfaceStyle.index,
+        'surfaceBlur': surfaceBlur,
+        'ambientGlow': ambientGlow,
         'homeSectionOrder': homeSectionOrder,
         'homeSectionVisibility': homeSectionVisibility,
         'widgetStyle': widgetStyle,
@@ -144,6 +164,10 @@ class AppSettings {
         cornerRadius: ((m['cornerRadius'] ?? 18) as num).toDouble(),
         density: Density.values[(m['density'] ?? 0).clamp(0, 1) as int],
         cardStyle: CardStyle.values[(m['cardStyle'] ?? 0).clamp(0, 2) as int],
+        navBarStyle: NavBarStyleX.fromValue(m['navBarStyle'] as int?),
+        surfaceStyle: SurfaceStyleX.fromValue(m['surfaceStyle'] as int?),
+        surfaceBlur: ((m['surfaceBlur'] ?? 18) as num).toDouble(),
+        ambientGlow: (m['ambientGlow'] ?? true) as bool,
         homeSectionOrder: ((m['homeSectionOrder'] as List?) ??
                 HomeSection.values.map((e) => e.key).toList())
             .map((e) => e.toString())
@@ -188,6 +212,10 @@ class AppSettings {
     double? cornerRadius,
     Density? density,
     CardStyle? cardStyle,
+    NavBarStyle? navBarStyle,
+    SurfaceStyle? surfaceStyle,
+    double? surfaceBlur,
+    bool? ambientGlow,
     List<String>? homeSectionOrder,
     Map<String, bool>? homeSectionVisibility,
     String? widgetStyle,
@@ -223,6 +251,10 @@ class AppSettings {
         cornerRadius: cornerRadius ?? this.cornerRadius,
         density: density ?? this.density,
         cardStyle: cardStyle ?? this.cardStyle,
+        navBarStyle: navBarStyle ?? this.navBarStyle,
+        surfaceStyle: surfaceStyle ?? this.surfaceStyle,
+        surfaceBlur: surfaceBlur ?? this.surfaceBlur,
+        ambientGlow: ambientGlow ?? this.ambientGlow,
         homeSectionOrder: homeSectionOrder ?? this.homeSectionOrder,
         homeSectionVisibility:
             homeSectionVisibility ?? this.homeSectionVisibility,

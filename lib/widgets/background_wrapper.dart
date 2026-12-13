@@ -69,8 +69,57 @@ class BackgroundWrapper extends StatelessWidget {
     return Stack(
       children: [
         Positioned.fill(child: background),
+        if (settings.ambientGlow)
+          Positioned.fill(
+            child: IgnorePointer(child: _AmbientGlow(isDark: isDark)),
+          ),
         Positioned.fill(child: child),
       ],
     );
   }
+}
+
+/// Luces suaves de fondo (rosa y violeta) que realzan el efecto cristal.
+class _AmbientGlow extends StatelessWidget {
+  final bool isDark;
+  const _AmbientGlow({required this.isDark});
+
+  @override
+  Widget build(BuildContext context) {
+    final pink = isDark ? 0.32 : 0.24;
+    final purple = isDark ? 0.30 : 0.20;
+    return Stack(
+      children: [
+        Positioned(
+          top: -140,
+          right: -100,
+          child: _orb(const Color(0xFFFF4FD8), pink),
+        ),
+        Positioned(
+          bottom: -160,
+          left: -120,
+          child: _orb(const Color(0xFF7C3AED), purple),
+        ),
+        Positioned(
+          top: 220,
+          left: -150,
+          child: _orb(const Color(0xFF4F9DFF), pink * 0.45),
+        ),
+      ],
+    );
+  }
+
+  Widget _orb(Color color, double alpha) => Container(
+        width: 340,
+        height: 340,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [
+              color.withValues(alpha: alpha),
+              color.withValues(alpha: 0.0),
+            ],
+          ),
+        ),
+      );
 }

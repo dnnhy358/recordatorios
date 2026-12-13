@@ -15,6 +15,7 @@ import 'lists_screen.dart';
 import 'reminder_edit_screen.dart';
 import 'settings_screen.dart';
 import 'statistics_screen.dart';
+import '../widgets/liquid_glass_nav_bar.dart';
 
 /// Pantalla principal con navegacion inferior.
 class HomeScreen extends StatefulWidget {
@@ -29,13 +30,52 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final en = context.watch<SettingsProvider>().settings.language == AppLanguage.en;
+    final settings = context.watch<SettingsProvider>().settings;
+    final en = settings.language == AppLanguage.en;
+    final usePill = settings.navBarStyle == NavBarStyle.pill;
 
     final pages = const [
       HomeTab(),
       CalendarScreen(),
       ListsScreen(),
       StatisticsScreen(),
+    ];
+
+    final pageArea = AnimatedSwitcher(
+      duration: const Duration(milliseconds: 320),
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeInCubic,
+      transitionBuilder: (child, anim) => FadeTransition(
+        opacity: anim,
+        child: SlideTransition(
+          position:
+              Tween(begin: const Offset(0, 0.03), end: Offset.zero).animate(anim),
+          child: ScaleTransition(
+            scale: Tween(begin: 0.985, end: 1.0).animate(anim),
+            child: child,
+          ),
+        ),
+      ),
+      child: KeyedSubtree(key: ValueKey(_index), child: pages[_index]),
+    );
+
+    final navItems = [
+      NavItem(
+          icon: Icons.home_outlined,
+          activeIcon: Icons.home_rounded,
+          label: context.tr('today')),
+      NavItem(
+          icon: Icons.calendar_month_outlined,
+          activeIcon: Icons.calendar_month_rounded,
+          label: context.tr('calendar')),
+      NavItem(
+          icon: Icons.list_alt_outlined,
+          activeIcon: Icons.list_alt_rounded,
+          label: context.tr('lists')),
+      NavItem(
+          icon: Icons.bar_chart_outlined,
+          activeIcon: Icons.bar_chart_rounded,
+          label: context.tr('statistics')),
     ];
 
     return Scaffold(
@@ -58,40 +98,61 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 260),
-        transitionBuilder: (child, anim) => FadeTransition(
-          opacity: anim,
-          child: SlideTransition(
-            position: Tween(begin: const Offset(0, 0.02), end: Offset.zero)
-                .animate(anim),
-            child: child,
-          ),
-        ),
-        child: KeyedSubtree(key: ValueKey(_index), child: pages[_index]),
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _quickAddSheet(context),
-        icon: const Icon(Icons.add_rounded),
-        label: Text(context.tr('new_reminder')),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        backgroundColor: Theme.of(context).colorScheme.surface.withValues(alpha: 0.92),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_rounded), label: context.tr('today')),
-          NavigationDestination(
-            icon: const Icon(Icons.calendar_month_rounded),
-            label: context.tr('calendar')),
-          NavigationDestination(
-            icon: const Icon(Icons.list_alt_rounded), label: context.tr('lists')),
-          NavigationDestination(
-            icon: const Icon(Icons.bar_chart_rounded),
-            label: context.tr('statistics')),
-        ],
-      ),
+      body: usePill
+          ? Stack(
+              children: [
+                Positioned.fill(child: pageArea),
+                Positioned(
+                  left: 16,
+                  right: 16,
+                  bottom: 16,
+                  child: LiquidGlassNavBar(
+                    items: navItems,
+                    index: _index,
+                    onTap: (i) => setState(() => _index = i),
+                  ),
+                ),
+                Positioned(
+                  right: 20,
+                  bottom: 96,
+                  child: FloatingActionButton(
+                    heroTag: 'quickAddPill',
+                    onPressed: () => _quickAddSheet(context),
+                    child: const Icon(Icons.add_rounded),
+                  ),
+                ),
+              ],
+            )
+          : pageArea,
+      floatingActionButton: usePill
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => _quickAddSheet(context),
+              icon: const Icon(Icons.add_rounded),
+              label: Text(context.tr('new_reminder')),
+            ),
+      bottomNavigationBar: usePill
+          ? null
+          : NavigationBar(
+              selectedIndex: _index,
+              onDestinationSelected: (i) => setState(() => _index = i),
+              backgroundColor:
+                  Theme.of(context).colorScheme.surface.withValues(alpha: 0.92),
+              destinations: [
+                NavigationDestination(
+                    icon: const Icon(Icons.home_rounded),
+                    label: context.tr('today')),
+                NavigationDestination(
+                    icon: const Icon(Icons.calendar_month_rounded),
+                    label: context.tr('calendar')),
+                NavigationDestination(
+                    icon: const Icon(Icons.list_alt_rounded),
+                    label: context.tr('lists')),
+                NavigationDestination(
+                    icon: const Icon(Icons.bar_chart_rounded),
+                    label: context.tr('statistics')),
+              ],
+            ),
     );
   }
 
