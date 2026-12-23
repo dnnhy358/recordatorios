@@ -66,15 +66,20 @@ class _ReminderEditScreenState extends State<ReminderEditScreen> {
           IconButton(
             icon: Icon(_r.isFlagged ? Icons.flag_rounded : Icons.outlined_flag_rounded,
                 color: _r.isFlagged ? Utils.priorityColor(Priority.high) : null),
+            tooltip: _r.isFlagged
+                ? (_en ? 'Remove flag' : 'Quitar bandera')
+                : context.tr('flag'),
             onPressed: () => setState(() => _r = _r.copyWith(isFlagged: !_r.isFlagged)),
           ),
           if (!_isNew)
             IconButton(
               icon: const Icon(Icons.delete_outline_rounded),
+              tooltip: context.tr('delete'),
               onPressed: () => _confirmDelete(provider),
             ),
           IconButton(
             icon: const Icon(Icons.check_rounded),
+            tooltip: context.tr('save'),
             onPressed: () => _save(provider),
           ),
         ],

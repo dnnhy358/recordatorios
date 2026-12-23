@@ -96,9 +96,13 @@ class _GlassDatePickerDialogState extends State<_GlassDatePickerDialog> {
         padding: const EdgeInsets.all(24),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 360),
-          child: GlassSurface(
-            radius: 28,
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          // Material transparente para que los textos del dialogo hereden
+          // el estilo del tema (sin el rojo de error de Flutter).
+          child: Material(
+            type: MaterialType.transparency,
+            child: GlassSurface(
+              radius: 28,
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -146,23 +150,24 @@ class _GlassDatePickerDialogState extends State<_GlassDatePickerDialog> {
                     ],
                   ),
                 const SizedBox(height: 6),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    TextButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: Text(MaterialLocalizations.of(context)
-                          .cancelButtonLabel),
-                    ),
-                    const SizedBox(width: 4),
-                    FilledButton(
-                      onPressed: () => Navigator.of(context).pop(_selected),
-                      child: Text(
-                          MaterialLocalizations.of(context).okButtonLabel),
-                    ),
-                  ],
-                ),
-              ],
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      TextButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        child: Text(MaterialLocalizations.of(context)
+                            .cancelButtonLabel),
+                      ),
+                      const SizedBox(width: 4),
+                      FilledButton(
+                        onPressed: () => Navigator.of(context).pop(_selected),
+                        child: Text(
+                            MaterialLocalizations.of(context).okButtonLabel),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -184,6 +189,13 @@ class _GlassDatePickerDialogState extends State<_GlassDatePickerDialog> {
         date.month == now.month &&
         date.day == now.day;
 
+    final theme = Theme.of(context);
+    final dayColor = disabled
+        ? theme.disabledColor
+        : isSelected
+            ? Colors.white
+            : theme.colorScheme.onSurface;
+
     return GestureDetector(
       onTap: disabled ? null : () => setState(() => _selected = date),
       child: SizedBox(
@@ -203,13 +215,9 @@ class _GlassDatePickerDialogState extends State<_GlassDatePickerDialog> {
             child: Center(
               child: Text(
                 '$day',
-                style: TextStyle(
+                style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
-                  color: disabled
-                      ? Theme.of(context).disabledColor
-                      : isSelected
-                          ? Colors.white
-                          : null,
+                  color: dayColor,
                 ),
               ),
             ),

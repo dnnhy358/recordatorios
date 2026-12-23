@@ -117,6 +117,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   bottom: 96,
                   child: FloatingActionButton(
                     heroTag: 'quickAddPill',
+                    tooltip: context.tr('new_reminder'),
                     onPressed: () => _quickAddSheet(context),
                     child: const Icon(Icons.add_rounded),
                   ),

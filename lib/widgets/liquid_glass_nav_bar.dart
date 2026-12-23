@@ -137,7 +137,12 @@ class LiquidGlassNavBar extends StatelessWidget {
     final selected = i == index;
     final item = items[i];
     final color = selected ? accent : Theme.of(context).hintColor;
-    return InkWell(
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: item.label,
+      excludeSemantics: true,
+      child: InkWell(
       borderRadius: BorderRadius.circular(30),
       onTap: () => onTap(i),
       child: Column(
@@ -158,7 +163,7 @@ class LiquidGlassNavBar extends StatelessWidget {
             curve: Curves.easeOutCubic,
             child: selected
                 ? Padding(
-                    padding: const EdgeInsets.only(top: 2),
+                    padding: const EdgeInsets.fromLTRB(0, 2, 0, 0),
                     child: Text(
                       item.label,
                       maxLines: 1,
@@ -172,6 +177,7 @@ class LiquidGlassNavBar extends StatelessWidget {
                 : const SizedBox.shrink(),
           ),
         ],
+      ),
       ),
     );
   }
