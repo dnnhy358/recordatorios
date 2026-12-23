@@ -163,7 +163,7 @@ class LiquidGlassNavBar extends StatelessWidget {
             curve: Curves.easeOutCubic,
             child: selected
                 ? Padding(
-                    padding: const EdgeInsets.fromLTRB(0, 2, 0, 0),
+                    padding: const EdgeInsets.only(top: 2),
                     child: Text(
                       item.label,
                       maxLines: 1,
